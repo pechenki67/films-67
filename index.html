@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5 найкасовіших фільмів</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #0d0d0d;
+      color: #f5f5f5;
+    }
+    header {
+      background: linear-gradient(90deg, #1a1a1a, #333);
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid #d4af37;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.2em;
+      color: #d4af37;
+      letter-spacing: 2px;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .movie-card {
+      background-color: #1a1a1a;
+      border: 1px solid #444;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      transition: transform 0.3s ease;
+    }
+    .movie-card:hover {
+      transform: translateY(-5px);
+    }
+    .movie-image {
+      width: 100%;
+      height: 400px;
+      background-size: cover;
+      background-position: center;
+    }
+    .movie-content {
+      padding: 20px;
+    }
+    .movie-title {
+      font-size: 1.6em;
+      margin: 0 0 10px;
+      color: #d4af37;
+    }
+    .movie-info {
+      font-size: 1em;
+      line-height: 1.6;
+      color: #ccc;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 2px solid #d4af37;
+      font-size: 0.9em;
+      color: #aaa;
+    }
+    button {
+      background-color: #d4af37;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #b38e2f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>5 найкасовіших фільмів</h1>
+  </header>
+
+  <div class="container" id="movies-container">
+    <!-- Фільми будуть додані через JavaScript -->
+  </div>
+
+  <footer>
+    © 2026 Преміальний кіноогляд
+  </footer>
+
+  <script>
+    const movies = [
+      {
+        title: "Аватар",
+        image: "https://upload.wikimedia.org/wikipedia/en/d/d6/Avatar_%282009_film%29_poster.jpg",
+        info: "Рік: 2009 | Режисер: Джеймс Кемерон | Касові збори: $2.92 млрд"
+      },
+      {
+        title: "Месники: Завершення",
+        image: "https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg",
+        info: "Рік: 2019 | Режисери: Ентоні та Джо Руссо | Касові збори: $2.79 млрд"
+      },
+      {
+        title: "Титанік",
+        image: "https://upload.wikimedia.org/wikipedia/en/2/2e/Titanic_%281997_film%29_poster.png",
+        info: "Рік: 1997 | Режисер: Джеймс Кемерон | Касові збори: $2.26 млрд"
+      },
+      {
+        title: "Зоряні війни: Пробудження сили",
+        image: "https://upload.wikimedia.org/wikipedia/en/7/7e/Star_Wars_The_Force_Awakens_Theatrical_Poster.jpg",
+        info: "Рік: 2015 | Режисер: Джей Джей Абрамс | Касові збори: $2.07 млрд"
+      },
+      {
+        title: "Аватар: Шлях води",
+        image: "https://upload.wikimedia.org/wikipedia/en/8/89/Avatar_The_Way_of_Water_poster.jpg",
+        info: "Рік: 2022 | Режисер: Джеймс Кемерон | Касові збори: $2.32 млрд"
+      }
+    ];
+
+    const container = document.getElementById("movies-container");
+
+    movies.forEach(movie => {
+      const card = document.createElement("div");
+      card.className = "movie-card";
+
+      const imageDiv = document.createElement("div");
+      imageDiv.className = "movie-image";
+      imageDiv.style.backgroundImage = `url(${movie.image})`;
+
+      const contentDiv = document.createElement("div");
+      contentDiv.className = "movie-content";
+
+      const title = document.createElement("h2");
+      title.className = "movie-title";
+      title.textContent = movie.title;
+
+      const info = document.createElement("p");
+      info.className = "movie-info";
+      info.textContent = movie.info;
+
+      contentDiv.appendChild(title);
+      contentDiv.appendChild(info);
+
+      card.appendChild(imageDiv);
+      card.appendChild(contentDiv);
+
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
